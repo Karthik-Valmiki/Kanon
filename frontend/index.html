@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <!-- Subtle Blue & White Glassy Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Collapsible Left Sidebar (Inspired by provided layout) -->
+    <aside id="sidebar" class="sidebar" aria-label="Evaluation workspace">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <!-- Header: Wordmark + Search + Collapse -->
+          <div class="sidebar-header-row">
+            <span class="brand-name">Kanon</span>
+            <div class="sidebar-header-actions">
+              <button id="sidebar-search-btn" type="button" class="sidebar-icon-btn" aria-label="Filter recent links"
+                title="Search recents">
+                <span class="material-symbols-outlined icon-18" aria-hidden="true">search</span>
+              </button>
+              <button id="sidebar-collapse-btn" type="button" class="sidebar-icon-btn" aria-label="Close sidebar"
+                aria-expanded="true" title="Toggle sidebar (Ctrl+\)">
+                <span class="material-symbols-outlined icon-18" aria-hidden="true">dock_to_left</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional inline search box (toggled by search icon) -->
+          <div id="sidebar-search-wrap" class="sidebar-search-wrap hidden">
+            <input id="sidebar-search-input" type="search" placeholder="Filter recents..."
+              aria-label="Filter recent evaluations" class="sidebar-search-input">
+          </div>
+
+          <!-- Primary Sidebar Actions -->
+          <div class="sidebar-nav-group">
+            <button id="new-check-btn" type="button" class="sidebar-row-btn is-primary-row">
+              <span class="material-symbols-outlined icon-18" aria-hidden="true">edit_square</span>
+              <span>New evaluation</span>
+            </button>
+
+            <button id="marketplace-nav-btn" type="button" class="sidebar-row-btn">
+              <span class="material-symbols-outlined icon-18" aria-hidden="true">grid_view</span>
+              <span>Skill Marketplace</span>
+            </button>
+          </div>
+
+          <!-- Recents History -->
+          <nav aria-label="Recent evaluations" class="history-nav">
+            <div class="history-header">
+              <span class="recents-label">Recents</span>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+            <p id="history-empty" class="history-empty">No links evaluated yet.</p>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-badge-row">
+            <div class="user-avatar" aria-hidden="true">K</div>
+            <div class="user-meta">
+              <span class="user-title">Kanon Engine</span>
+              <span class="user-sub">v2.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button id="sidebar-expand-btn" type="button" class="icon-pill-btn sidebar-reopen-btn"
+            aria-label="Open sidebar" title="Open sidebar (Ctrl+\)">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+        <div class="top-bar-actions">
+          <button id="header-marketplace-btn" type="button" class="link-pill-action">
+            <span>Skill packs</span>
+            <span class="material-symbols-outlined icon-14" aria-hidden="true">north_east</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-center">
+        <div class="stage-column">
+
+          <!-- VIEW 1: Link Evaluator -->
+          <section id="view-evaluator" class="view-section is-active" aria-labelledby="evaluator-heading">
+            <div class="hero-copy">
+              <h1 id="evaluator-heading" class="headline-dominant">See how Kanon reads your link</h1>
+              <p class="body-muted">
+                Enter any public page address for an instant discoverability and user engagement
+              </p>
+            </div>
+
+            <!-- Curvy Glassy URL Capsule -->
+            <form id="link-form" class="url-form" novalidate>
+              <div class="url-capsule">
+                <label for="link-input" class="sr-only">Website address</label>
+                <input id="link-input" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                  placeholder="https://example.com" class="url-input">
+                <button id="submit-link-btn" type="submit" class="btn-primary-pill">
+                  <span>Evaluate</span>
+                  <span class="material-symbols-outlined icon-16" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+              <p id="input-error" class="input-error hidden" role="alert">
+                Enter a valid website address, such as example.com or https://linear.app
+              </p>
+            </form>
+
+            <!-- Real-Time Mini Access Window -->
+            <div id="mini-access-window" class="mini-access-window hidden" aria-live="polite">
+              <div class="mini-window-bar">
+                <div class="mini-window-title">
+                  <span class="pulse-ring" aria-hidden="true"></span>
+                  <span class="mini-window-label">Live Access</span>
+                  <span id="mini-access-url" class="mini-window-url">example.com</span>
+                </div>
+                <div class="mini-window-right">
+                  <span id="mini-access-timer" class="mini-timer tabular-nums">0.0s</span>
+                  <button id="cancel-eval-btn" type="button" class="mini-cancel-btn">Stop</button>
+                </div>
+              </div>
+
+              <div class="mini-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                aria-valuenow="15" id="progress-track">
+                <div id="progress-bar" class="mini-progress-fill"></div>
+              </div>
+
+              <p id="progress-status-text" class="mini-status-text">Initializing connection...</p>
+
+              <ol id="progress-steps" class="mini-steps-grid">
+                <li data-step="0" class="mini-step is-current">
+                  <span class="step-dot" aria-hidden="true"></span>
+                  <span>Site access</span>
+                </li>
+                <li data-step="1" class="mini-step">
+                  <span class="step-dot" aria-hidden="true"></span>
+                  <span>Readability</span>
+                </li>
+                <li data-step="2" class="mini-step">
+                  <span class="step-dot" aria-hidden="true"></span>
+                  <span>Brand context</span>
+                </li>
+                <li data-step="3" class="mini-step">
+                  <span class="step-dot" aria-hidden="true"></span>
+                  <span>Visitor flow</span>
+                </li>
+              </ol>
+
+              <ul id="mini-access-log" class="mini-access-log" aria-label="Real-time access stream"></ul>
+            </div>
+
+            <!-- Sample Pages -->
+            <div class="examples-block">
+              <span class="label-muted">Sample pages</span>
+              <div class="examples-row">
+                <button type="button" data-example-url="https://example.com" class="example-chip">example.com</button>
+                <button type="button" data-example-url="https://linear.app" class="example-chip">linear.app</button>
+                <button type="button" data-example-url="https://stripe.com/docs"
+                  class="example-chip">stripe.com/docs</button>
+                <button type="button" data-example-url="https://minimal.gallery"
+                  class="example-chip">minimal.gallery</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: Evaluation Result -->
+          <section id="view-result" class="view-section hidden" aria-labelledby="result-url">
+            <div class="section-header-row">
+              <div class="result-meta-left">
+                <span id="result-url" class="mono-url">example.com</span>
+                <span id="result-pack-tag" class="lens-badge">All Visitors</span>
+              </div>
+              <div class="result-meta-actions">
+                <button id="result-rerun-btn" type="button" class="link-action-muted">Re-evaluate</button>
+                <button id="result-new-check-btn" type="button" class="link-action-primary">Check another</button>
+              </div>
+            </div>
+
+            <article class="glass-card result-card">
+              <div class="score-hero">
+                <div class="score-ring-wrap">
+                  <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" class="ring-track"></circle>
+                    <circle id="score-arc" cx="60" cy="60" r="52" class="ring-fill"></circle>
+                  </svg>
+                  <div class="score-ring-center">
+                    <span id="result-score" class="score-number tabular-nums">--</span>
+                    <span class="score-denom tabular-nums">/ 100</span>
+                  </div>
+                </div>
+
+                <div class="score-verdict">
+                  <div class="verdict-head">
+                    <span class="label-tertiary">Discoverability &amp; Engagement</span>
+                    <span id="result-band" class="band-pill">Good</span>
+                  </div>
+                  <p id="result-summary" class="verdict-summary"></p>
+
+                  <div class="ai-preview-box">
+                    <span class="label-secondary">External brand &amp; citation context</span>
+                    <p id="result-ai-preview" class="ai-preview-text"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Signal Pillars -->
+              <div id="signal-pillars" class="signal-pillars"></div>
+
+              <!-- Progressive Disclosure -->
+              <div class="disclosure-block">
+                <button id="toggle-rules-btn" type="button" aria-expanded="false" class="disclosure-trigger">
+                  <span id="toggle-rules-label">What shaped this score</span>
+                  <span id="toggle-rules-icon" class="material-symbols-outlined icon-16"
+                    aria-hidden="true">expand_more</span>
+                </button>
+                <div id="result-rules-panel" class="disclosure-panel hidden">
+                  <div class="filter-row" id="severity-filters" role="group" aria-label="Filter findings by priority">
+                    <button type="button" data-filter="all" class="filter-chip is-active">All</button>
+                    <button type="button" data-filter="attention" class="filter-chip">Needs attention</button>
+                    <button type="button" data-filter="positive" class="filter-chip">Strengths</button>
+                  </div>
+                  <ul id="result-rules-list" class="findings-list"></ul>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- VIEW 3: Skill Marketplace -->
+          <section id="view-marketplace" class="view-section hidden" aria-labelledby="marketplace-heading">
+            <div class="section-header-row">
+              <div class="marketplace-header-copy">
+                <h2 id="marketplace-heading" class="headline-sm">Skill Marketplace</h2>
+                <p class="body-sm-muted">
+                  Choose an evaluation lens or inspect the underlying skills that score every link.
+                </p>
+              </div>
+              <button id="close-marketplace-btn" type="button" class="link-action-primary shrink-0">Back to
+                evaluator</button>
+            </div>
+
+            <div class="marketplace-section">
+              <span class="label-muted">Audience lenses</span>
+              <div id="marketplace-grid" class="marketplace-grid"></div>
+            </div>
+
+            <div class="marketplace-section">
+              <span class="label-muted">Active evaluation skills</span>
+              <div id="skills-grid" class="skills-grid"></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <footer class="stage-footer">
+        <span class="footer-note">Off-site discoverability &amp; visitor engagement index</span>
+        <span class="footer-brand">Kanon</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
