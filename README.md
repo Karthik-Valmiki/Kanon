@@ -1,6 +1,8 @@
-# Brand AI-Readiness Audit Marketplace
+# Kanon - AI MarketPlace for AI Agents
 
-This Agent Skill Marketplace automatically audits websites to detect issues affecting **Off-Site AI Discoverability** (how well AI assistants can find and cite the brand) and **On-Site AI Engagement** (how well the site retains AI-referred visitors). 
+This Skill Marketplace automatically audits websites to detect issues affecting **Off-Site AI Discoverability** (how well AI assistants can find and cite the brand) and **On-Site AI Engagement** (how well the site retains AI-referred visitors). 
+
+<img width="1920" height="971" alt="image" src="https://github.com/user-attachments/assets/eb20f296-6976-4204-bc68-867f31f87b5c" />
 
 ## Codebase Overview
 
@@ -9,6 +11,7 @@ The marketplace is built following the Agent Skills standard (`agentskills.io`).
 An **entrypoint skill** (`audit-orchestrator`) receives the audit request for a specific target URL, composes the checks by delegating tasks across the sub-skills concurrently, and aggregates the results into a single standardized JSON report containing both evidence-backed findings and prioritized suggested actions.
 
 ## Skills Breakdown
+<img width="1901" height="975" alt="image" src="https://github.com/user-attachments/assets/90e04acc-3167-4c72-b432-b011af169cf7" />
 
 ### Entrypoint
 
