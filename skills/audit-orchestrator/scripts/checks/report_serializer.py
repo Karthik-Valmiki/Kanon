@@ -190,9 +190,9 @@ def generate_html_report(report: dict) -> str:
     proactive_count = summary.get("proactive", 0)
     total = summary.get("total_findings", 0)
 
-    # AI Readiness Score (0-100)
-    score = max(0, 100 - (critical_count * 25) - (high_count * 10) - (medium_count * 4) - (low_count * 1))
-    score_color = "#FF3B30" if score < 40 else "#FF9500" if score < 70 else "#34C759"
+    # AI Readiness Score (0-100) — matches check_specifications.md & run_audit.py
+    score = max(0, 100 - (critical_count * 20) - (high_count * 8) - (medium_count * 3) - (low_count * 1))
+    score_color = "#FF3B30" if score < 40 else "#FF9500" if score < 60 else "#34C759"
 
     js_status = "✅ Available" if runtime_meta.get("js_engine_available") else "⚠️ Static-only"
     elapsed = runtime_meta.get("elapsed_seconds", 0)
